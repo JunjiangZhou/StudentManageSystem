@@ -6,13 +6,33 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         ArrayList<User> users = new ArrayList<>();
-        System.out.println("欢迎来到学生管理系统");
-        System.out.println("请选择操作1登录 2注册 3忘记密码");
         Scanner scanner = new Scanner(System.in);
-        int a = scanner.nextInt();
-        switch (a){
-            case 1:login(users);
-            case 2:regist(users);
+
+        System.out.println("欢迎来到学生管理系统！");
+
+        while (true) {
+            System.out.println("\n请选择操作：");
+            System.out.println("1. 登录");
+            System.out.println("2. 注册");
+            System.out.println("3. 忘记密码");
+            System.out.println("0. 退出系统");
+            System.out.print("请输入您的选择：");
+
+            int choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    login(users);
+                    break;
+                case 2:
+                    regist(users);
+                    break;
+                case 0:
+                    System.out.println("系统已退出，感谢使用！");
+                    return;
+                default:
+                    System.out.println("输入无效，请重新选择！");
+            }
         }
     }
 
@@ -69,8 +89,8 @@ public class Main {
                 char c = id.charAt(i);
                 if(Character.isDigit(c)){number++;}
                 else if(Character.isLetter(c)){letter++;}else{other++;}
-                if(other==0&&letter>0){return true;}else{return false;}
             }
+            if(other==0&&letter>0){return true;}else{return false;}
         }
         return false;
     }
